@@ -27,3 +27,19 @@ body::after{content:"";position:fixed;width:55vw;height:55vw;max-width:680px;max
 .admin-link{transition:border-color .2s,color .2s,box-shadow .2s}
 .admin-link:hover{color:#76caff;border-color:#168cff88;box-shadow:0 0 18px #168cff22}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Extra animated diagonal blue + red light trails */
+body::before{
+  background:
+    repeating-linear-gradient(135deg,transparent 0 34px,#168cff00 35px,#168cff99 36px,#168cff00 38px,transparent 39px 94px),
+    repeating-linear-gradient(135deg,transparent 0 72px,#ff315b00 73px,#ff315b88 74px,#ff315b00 77px,transparent 78px 146px),
+    repeating-linear-gradient(45deg,transparent 0 118px,#168cff24 119px,#168cff24 121px,transparent 122px 220px);
+  background-size: auto,auto,auto;
+  opacity:.62;
+  animation:colony-lines 18s linear infinite, colony-diagonal-pulse 7s ease-in-out infinite alternate;
+}
+@keyframes colony-diagonal-pulse{
+  0%{filter:brightness(.72) saturate(1)}
+  100%{filter:brightness(1.35) saturate(1.35)}
+}
