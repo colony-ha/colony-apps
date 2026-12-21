@@ -43,3 +43,38 @@ body::before{
   0%{filter:brightness(.72) saturate(1)}
   100%{filter:brightness(1.35) saturate(1.35)}
 }
+
+
+/* Directional laser beams: travel across the page, then reverse */
+body::before{
+  inset:-65%;
+  opacity:.78;
+  filter:drop-shadow(0 0 5px #168cff) drop-shadow(0 0 15px #168cff99);
+  background:
+    linear-gradient(135deg,transparent 49.35%,#168cff00 49.55%,#168cffaa 49.82%,#e4f7ff 50%,#168cff 50.18%,transparent 50.48%),
+    linear-gradient(135deg,transparent 34.4%,#168cff00 34.62%,#168cff88 34.88%,#d9f5ff 35%,#168cff 35.12%,transparent 35.4%),
+    linear-gradient(135deg,transparent 64.4%,#168cff00 64.62%,#168cff77 64.88%,#d9f5ff 65%,#168cff 65.12%,transparent 65.4%);
+  background-size:100% 100%;
+  animation:blue-laser-travel 8s ease-in-out infinite alternate;
+}
+body::after{
+  inset:-65%;
+  width:auto;height:auto;max-width:none;max-height:none;min-width:0;min-height:0;
+  left:auto;top:auto;transform:none;border-radius:0;filter:none;
+  opacity:.72;
+  pointer-events:none;
+  background:
+    linear-gradient(45deg,transparent 49.35%,#ff244800 49.55%,#ff2448bb 49.82%,#ffe4eb 50%,#ff2448 50.18%,transparent 50.48%),
+    linear-gradient(45deg,transparent 24.4%,#ff244800 24.62%,#ff244888 24.88%,#ffe4eb 25%,#ff2448 25.12%,transparent 25.4%),
+    linear-gradient(45deg,transparent 74.4%,#ff244800 74.62%,#ff244877 74.88%,#ffe4eb 75%,#ff2448 75.12%,transparent 75.4%);
+  background-size:100% 100%;
+  animation:red-laser-travel 10s ease-in-out infinite alternate;
+}
+@keyframes blue-laser-travel{
+  0%{transform:translate3d(-7%,-7%,0)}
+  100%{transform:translate3d(7%,7%,0)}
+}
+@keyframes red-laser-travel{
+  0%{transform:translate3d(7%,-7%,0)}
+  100%{transform:translate3d(-7%,7%,0)}
+}
