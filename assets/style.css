@@ -2,3 +2,28 @@
 /* COLONY APPS identity */
 .brand{display:flex;align-items:center;gap:11px}.brand-logo{width:48px;height:48px;object-fit:contain;border-radius:9px;filter:drop-shadow(0 0 10px #d7ad5533)}.hero-logo{display:block;width:min(100%,650px);max-height:220px;object-fit:contain;margin:0 auto 24px;border-radius:12px;filter:drop-shadow(0 14px 35px #0009)}.hero{padding-top:38px}
 @media(max-width:560px){.brand-logo{width:39px;height:39px}.brand{font-size:16px}.hero-logo{max-height:150px;margin-bottom:18px}}
+
+
+/* Animated blue + green digital atmosphere */
+body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 50% -20%,#182c35 0,transparent 48%),radial-gradient(ellipse at 88% 42%,#062b24 0,transparent 34%),radial-gradient(ellipse at 8% 68%,#071d3a 0,transparent 32%),var(--bg)}
+body::before{content:"";position:fixed;inset:-45%;z-index:-1;pointer-events:none;opacity:.42;background:repeating-linear-gradient(118deg,transparent 0 78px,#168cff18 79px,#168cff18 81px,transparent 83px 158px),repeating-linear-gradient(62deg,transparent 0 116px,#19e6a01a 117px,#19e6a01a 119px,transparent 121px 230px);animation:colony-lines 32s linear infinite}
+body::after{content:"";position:fixed;width:55vw;height:55vw;max-width:680px;max-height:680px;min-width:300px;min-height:300px;left:50%;top:35%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;border-radius:50%;background:conic-gradient(from 0deg,transparent,#087cff22,transparent,#00e6a022,transparent);filter:blur(55px);animation:colony-orbit 18s linear infinite}
+@keyframes colony-lines{from{transform:translate3d(-3%, -2%,0) rotate(0deg)}to{transform:translate3d(3%,2%,0) rotate(8deg)}}
+@keyframes colony-orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.topbar{background:#080b10b8;backdrop-filter:blur(14px)}
+.brand-logo{filter:drop-shadow(0 0 12px #168cff66) drop-shadow(0 0 18px #00e6a033)}
+.hero-logo{filter:drop-shadow(0 0 24px #087cff2b) drop-shadow(0 14px 35px #0009);animation:hero-float 6s ease-in-out infinite}
+@keyframes hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.eyebrow{color:#52d9bc;text-shadow:0 0 16px #00dca055}
+.hero h1 span,h1 span{background:linear-gradient(90deg,#55aaff,#40e4ad,#55aaff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:colony-gradient 5s linear infinite}
+@keyframes colony-gradient{to{background-position:200% center}}
+.app-card{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#121c29ed,#0c1518ed);border-color:#1c3948;box-shadow:0 8px 28px #0003;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.app-card::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 10%,#168cff88 35%,transparent 52%,#00e6a077 78%,transparent 95%);background-size:220% 220%;animation:card-scan 7s linear infinite;opacity:.55}
+@keyframes card-scan{to{background-position:220% 0}}
+.app-card:hover{transform:translateY(-7px) scale(1.015);border-color:#36b9cf;box-shadow:0 15px 38px #087cff22,0 0 24px #00e6a014}
+.app-card img{box-shadow:0 0 0 1px #ffffff0b;transition:transform .35s ease,filter .35s ease}
+.app-card:hover img{transform:scale(1.035);filter:saturate(1.12)}
+.loading{color:#7adbc4}
+.admin-link{transition:border-color .2s,color .2s,box-shadow .2s}
+.admin-link:hover{color:#76caff;border-color:#168cff88;box-shadow:0 0 18px #168cff22}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
