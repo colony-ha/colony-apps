@@ -78,3 +78,37 @@ body::after{
   0%{transform:translate3d(7%,-7%,0)}
   100%{transform:translate3d(-7%,7%,0)}
 }
+
+
+/* Performance mode: keep motion only on app artwork */
+body{
+  background:radial-gradient(ellipse at 50% -20%,#292111 0,transparent 48%),var(--bg);
+}
+body::before,body::after{display:none!important;content:none!important}
+.topbar{backdrop-filter:none;background:transparent}
+.brand-logo,.hero-logo{filter:none}
+.hero-logo{animation:none!important}
+.hero h1 span,h1 span{
+  background:none;
+  color:var(--gold);
+  -webkit-text-fill-color:var(--gold);
+  animation:none!important;
+}
+.eyebrow{text-shadow:none}
+.app-card{isolation:auto;overflow:visible;box-shadow:none;transition:none!important}
+.app-card::before{display:none!important;content:none!important;animation:none!important}
+.app-card:hover{
+  transform:none!important;
+  box-shadow:none!important;
+  border-color:var(--gold);
+}
+.app-card img{
+  box-shadow:none;
+  transition:transform .22s ease,filter .22s ease;
+}
+.app-card:hover img{transform:scale(1.045);filter:saturate(1.08)}
+.admin-link{transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  .app-card img{transition:none!important}
+  .app-card:hover img{transform:none!important;filter:none!important}
+}
